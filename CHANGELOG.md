@@ -8,6 +8,15 @@ This file starts on 2026-09-16 and covers the work from the site's
 reorganisation onwards. Anything earlier is in the git history rather than here,
 because reconstructing it after the fact would be guesswork.
 
+## 2026-11-26
+
+### Changed
+
+- **Privacy: the processor type and the virtual machine in the usage statistics.**
+  Trados (18/19.20.210) reports the computer's processor type, so ARM64 for
+  Windows on an Apple Silicon Mac; memoQ (0.1.33) also sends the processor type
+  and whether Windows runs in a virtual machine. Publish with those releases.
+
 ## 2026-11-08
 
 ### Added
