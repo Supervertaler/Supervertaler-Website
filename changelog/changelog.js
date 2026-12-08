@@ -20,6 +20,14 @@
     var repo = main.getAttribute('data-repo');
     var source = 'https://raw.githubusercontent.com/Supervertaler/' + repo + '/main/CHANGELOG.md';
     var onGitHub = 'https://github.com/Supervertaler/' + repo + '/blob/main/CHANGELOG.md';
+    // A product whose repository is private (Tulip) has no file on GitHub a
+    // visitor can read, so its page names a copy kept on this site instead:
+    // data-source="/changelog/tulip/CHANGELOG.md". That copy is updated by
+    // hand when the product changes.
+    if (main.hasAttribute('data-source')) {
+        source = main.getAttribute('data-source');
+        onGitHub = source;
+    }
     var entries = document.getElementById('cl-entries');
     var index = document.getElementById('cl-index');
     var banner = document.getElementById('cl-since');
@@ -44,7 +52,7 @@
             p.append('The changelog could not be loaded just now. ');
             var a = document.createElement('a');
             a.href = onGitHub;
-            a.textContent = 'Read it on GitHub';
+            a.textContent = main.hasAttribute('data-source') ? 'Open the file itself' : 'Read it on GitHub';
             p.append(a, '.');
             entries.append(p);
         });
