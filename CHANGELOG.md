@@ -8,6 +8,16 @@ This file starts on 2026-09-16 and covers the work from the site's
 reorganisation onwards. Anything earlier is in the git history rather than here,
 because reconstructing it after the fact would be guesswork.
 
+## 2026-12-09
+
+### Changed
+
+- **Terms of use: a continuity promise.** Section 10 (and the short version)
+  now says that if Supervertaler's development ever has to stop altogether, the
+  work is handed over to someone trusted or the plugins are published as open
+  source, with a final version that needs no licence check. A change in users'
+  favour, so no 30-day notice is needed.
+
 ## 2026-11-26
 
 ### Changed
