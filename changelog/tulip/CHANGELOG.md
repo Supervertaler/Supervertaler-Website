@@ -4,6 +4,17 @@ Supervertaler Tulip is in development: it works, but it is not finished and has 
 Every change a translator would notice gets a line here. The shape matches the other Supervertaler
 changelogs – one bold headline per bullet, a ★ on the things a release would be announced for.
 
+## [0.1.1] – 2026-12-10
+
+### Added
+
+- ★ **A Status column for bilingual files.** When you open a Trados bilingual file (`.sdlxliff`) or a Phrase file (`.mxliff`), a new column between the target and the date shows how far each segment is. For Trados it uses the words of Studio's own editor: Not translated, Draft, Translated, Translation rejected, Translation approved, Sign-off rejected and Signed off. For Phrase it says Confirmed or Not confirmed. Under the status is where the translation came from: `TM 85%` for a match from a translation memory, `CM` for a context match, `PM` for a perfect match, `MT` for machine translation, `AP` for auto-propagated, and `locked` for a locked segment. Translation memories look as they did.
+- **See how far along a file is, and filter on status.** A list at the top, **Any status**, gives every status in the file with its number of segments. Choose one to see only those segments. The same can be typed in the Anywhere box: `status:draft`, `status:not` for not translated, `status:locked`, `status:tm`. It combines with the other keywords, for example `status:draft by:USER1`.
+
+### Changed
+
+- **Clearing a filter keeps you on the unit you were on.** Filter until you have found a unit, click it, and click **Clear**: all units are shown again, with that one still selected and a few of the units before it above it, so you can read it among its neighbours. Until now the grid jumped back to the top. The same happens when you empty the filter boxes by hand.
+
 ## [0.1.0] – 2026-12-08
 
 The first version: everything built between 3 and 8 December 2026.
