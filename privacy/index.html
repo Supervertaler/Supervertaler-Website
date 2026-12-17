@@ -82,7 +82,7 @@
 <article class="article">
 
 <h1>Privacy Policy</h1>
-<p class="byline">Last updated: 26 November 2026</p>
+<p class="byline">Last updated: 17 December 2026</p>
 
 <div class="short">
     <p><strong>The short version:</strong> Supervertaler does not collect, store, or transmit your data to
@@ -318,6 +318,33 @@
 
 <p>You can change your choice at any time in Settings. If the ping fails (no internet, firewall, etc.),
     nothing happens &ndash; no retries, no queuing, no error messages.</p>
+
+<h3 id="surveys">Occasional one-question surveys (Trados plugin 18/19.20.93 and later)</h3>
+
+<p>Now and then Supervertaler for Trados asks one question about the plugin itself, for example
+    whether you use a certain feature. When you open the Trados Studio editor, the plugin asks the
+    same first-party endpoint whether there is a question at the moment; that request carries only a
+    generic user-agent (<code>Supervertaler-Trados-Survey/1.0</code>). If there is one, a small
+    dialog shows it. Answering is optional: you can close the dialog, and a question you leave
+    unanswered is shown on at most three start-ups. <strong>Don't ask again</strong> stops all
+    surveys, and from then on the plugin no longer asks the endpoint for questions either.</p>
+
+<p>Nothing about the survey is sent unless you answer or type a comment. If you do, the only data
+    sent is:</p>
+
+<ul>
+    <li>Your answer, and your comment if you typed one</li>
+    <li>The same random anonymous ID as the usage statistics (generated locally, not tied to any
+        account or identity)</li>
+    <li>Whether the plugin is licensed, on trial or unlicensed</li>
+    <li>Plugin version</li>
+</ul>
+
+<p>The country code is derived from the network connection by Cloudflare; no IP addresses are
+    stored. Your licence key, name and email address are not sent, and neither is anything about
+    your projects. Surveys are separate from the usage statistics above: switching the statistics
+    off does not switch surveys off, and <strong>Don't ask again</strong> in the survey dialog does.
+    The memoQ plugin and Supervertaler Workbench have no surveys.</p>
 
 <p><strong>Supervertaler for memoQ</strong> has usage statistics from version 0.1.1, but asks first:
     nothing is sent unless you agree, and it sends fewer fields. See <a href="#memoq">section 7</a>.</p>

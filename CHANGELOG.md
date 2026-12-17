@@ -8,6 +8,17 @@ This file starts on 2026-09-16 and covers the work from the site's
 reorganisation onwards. Anything earlier is in the git history rather than here,
 because reconstructing it after the fact would be guesswork.
 
+## 2026-12-17
+
+### Changed
+
+- **Privacy: the one-question surveys are now described.** Section 6 says what
+  the Trados plugin's occasional survey dialog fetches and sends (the answer and
+  comment, the anonymous ID, licensed/trial/unlicensed, the plugin version),
+  that nothing is sent unless you answer, and that it is switched off with
+  "Don't ask again" in the dialog, not with the usage-statistics setting. The
+  surveys have existed since 18/19.20.93; the page had not mentioned them.
+
 ## 2026-12-09
 
 ### Changed
