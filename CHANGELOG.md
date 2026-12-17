@@ -18,6 +18,10 @@ because reconstructing it after the fact would be guesswork.
   that nothing is sent unless you answer, and that it is switched off with
   "Don't ask again" in the dialog, not with the usage-statistics setting. The
   surveys have existed since 18/19.20.93; the page had not mentioned them.
+- **Pricing and Trados pages: what teams get, said plainly.** The teams line no
+  longer mentions volume licensing or "a plan that works for your team". It now
+  says a team pays the same price per translator, with one invoice paid by bank
+  transfer and a shared team folder.
 
 ## 2026-12-09
 
