@@ -82,13 +82,14 @@
 <article class="article">
 
 <h1>Privacy Policy</h1>
-<p class="byline">Last updated: 17 December 2026</p>
+<p class="byline">Last updated: 28 December 2026</p>
 
 <div class="short">
-    <p><strong>The short version:</strong> Supervertaler does not collect, store, or transmit your data to
-        Supervertaler servers. Your translations, termbases, and documents stay on your machine. When you
-        choose to use AI features, data is sent directly from your computer to the AI provider you selected,
-        using your own API key. We never see it.</p>
+    <p><strong>The short version:</strong> Your translations, termbases and documents are never sent to
+        Supervertaler. When you use AI features, the text they need is sent directly from your computer to
+        the AI provider you selected, using your own API key, and by default that includes the text of the
+        document you are working on. Supervertaler's own servers receive only the licence, trial, statistics
+        and survey data listed on this page, never your work.</p>
 </div>
 
 <p>This policy covers <strong>Supervertaler Workbench</strong> (the desktop application),
@@ -104,24 +105,36 @@
 
 <h2>1. Data that stays on your machine</h2>
 
-<p>The following data is created and stored locally on your computer only. It is never transmitted anywhere:</p>
+<p>The following is stored on your own computer and is never sent to Supervertaler. When you use an AI
+    feature, the parts listed in section 2 are sent to the AI provider you chose. If you keep your
+    Supervertaler data folder in a synced or shared folder, that service holds a copy too.</p>
 
 <ul>
-    <li><strong>Translation files</strong> &ndash; your SDLXLIFF, DOCX, and other documents remain entirely
-        on your local file system</li>
+    <li><strong>Translation files</strong> &ndash; your SDLXLIFF, DOCX, and other files. The files themselves are not
+        sent, but text from them is when you use AI features</li>
     <li><strong>Termbases</strong> &ndash; your Supervertaler glossary databases (<code>.db</code> files) and
-        MultiTerm termbases (<code>.sdltb</code> files)</li>
-    <li><strong>Translation memories</strong> &ndash; all TM data stays local</li>
-    <li><strong>Settings and preferences</strong> &ndash; stored in your local AppData folder</li>
-    <li><strong>Chat history</strong> &ndash; AI Assistant conversations are held in memory only during your
-        session and are never written to disk</li>
+        MultiTerm termbases (<code>.sdltb</code> files). Only terms that are relevant to a request are
+        sent to the AI</li>
+    <li><strong>Translation memories</strong> &ndash; only the matches found for a request are sent to the AI</li>
+    <li><strong>Settings and preferences</strong> &ndash; kept in your Supervertaler data folder and your AppData folder</li>
+    <li><strong>Chat history</strong> &ndash; conversations with the AI are saved on your computer, so they
+        are still there next time. Supervertaler for Trados keeps them in the
+        <code>trados\settings</code> folder of your Supervertaler data folder
+        (<code>chat_history.json</code>). When you clear the chat, it first puts a copy in the
+        <code>chat_archive</code> folder beside it; delete that copy too if you do not want to keep it</li>
+    <li><strong>Logged prompts</strong> &ndash; only if you switch on <strong>Log prompts and responses to
+        Reports tab</strong> in Supervertaler for Trados, the full requests and replies are written to
+        <code>trados\logs\prompts</code> in your data folder. Files older than seven days are removed
+        automatically</li>
 </ul>
 
 <h2>2. Data sent to AI providers (only when you use AI features)</h2>
 
-<p>When you use the AI Assistant, Batch Translate, or single-segment AI translation, data is sent to the AI
-    provider <strong>you have chosen and configured</strong>. This only happens when you explicitly trigger
-    an AI action &ndash; never in the background.</p>
+<p>When you use the AI Assistant, Batch Translate, single-segment AI translation or another AI feature, data
+    is sent to the AI provider <strong>you have chosen and configured</strong>. In Supervertaler for Trados
+    this happens only when you start an AI action. In Supervertaler for memoQ it also happens when you move
+    to a segment, because memoQ then asks its machine translation engine for a translation; see
+    <a href="#memoq">section 7</a>.</p>
 
 <h3>What is sent</h3>
 
@@ -129,14 +142,38 @@
 
 <ul>
     <li>Source text segments (the content you are translating)</li>
+    <li><strong>The text of the document you are working on</strong>, so that the AI understands the
+        context. In both plugins this is on by default, and long documents are shortened; see
+        <a href="#document-text">how to switch it off</a></li>
     <li>Target text segments (your existing translations, for context)</li>
-    <li>Terminology from your termbases (source/target term pairs)</li>
-    <li>Translation memory matches (if enabled in AI Context settings)</li>
-    <li>Surrounding segments for document context (configurable)</li>
+    <li>Terminology from your termbases (source/target term pairs, with definitions and notes if you include them)</li>
+    <li>Translation memory matches (if enabled)</li>
+    <li>Surrounding segments, in the chat and some other features</li>
     <li>Project and file name, source/target language pair</li>
-    <li>Images you attach in the AI Assistant chat</li>
-    <li>Your chat messages and conversation history (current session only)</li>
+    <li>Your prompt, project instructions and, if you use it, the SuperMemory memory bank</li>
+    <li>List numbering from the original document, and descriptions of its figures</li>
+    <li>Images, PDFs and text files you attach in the chat</li>
+    <li>Your chat messages and recent conversation history</li>
 </ul>
+
+<h3 id="document-text">Switching off the document text</h3>
+
+<ul>
+    <li><strong>Trados:</strong> untick <strong>Include full document content in AI context</strong> on the
+        Chat tab and on the Batch Operations tab. When it is on, up to 500 segments are sent, unless you
+        change the limit in the AI settings; from a longer document the first 80% and last 20% of that
+        allowance.</li>
+    <li><strong>memoQ:</strong> untick <strong>Send the document, confirmed segments and project metadata to
+        the model</strong> in the translation settings. When it is on, up to about 25,000 tokens (roughly
+        15,000 to 18,000 words) are sent, or about 200,000 tokens if you tick <strong>Send long documents
+        whole</strong>.</li>
+    <li><strong>Workbench:</strong> batch translation sends segments around the ones being translated, not
+        the whole document. Untick <strong>Include surrounding context in batch translation</strong> in the
+        settings to stop it. Prompts that you write yourself can include more of the document.</li>
+</ul>
+
+<p>Some actions need the document text whatever these settings say, for example AutoPrompt, which reads the
+    document to write a prompt for it.</p>
 
 <h3>Where it is sent</h3>
 
@@ -165,9 +202,34 @@
             <td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Google Gemini API Terms</a></td>
         </tr>
         <tr>
-            <td>Ollama (local)</td>
+            <td>Grok (xAI)</td>
+            <td>api.x.ai</td>
+            <td>That provider's terms</td>
+        </tr>
+        <tr>
+            <td>Mistral</td>
+            <td>api.mistral.ai</td>
+            <td>That provider's terms</td>
+        </tr>
+        <tr>
+            <td>DeepSeek</td>
+            <td>api.deepseek.com</td>
+            <td>That provider's terms</td>
+        </tr>
+        <tr>
+            <td>OpenRouter</td>
+            <td>openrouter.ai, which passes the request on to the provider of the model you chose</td>
+            <td>OpenRouter's terms and that provider's terms</td>
+        </tr>
+        <tr>
+            <td>Ollama, with a model on your computer</td>
             <td>localhost (your own machine)</td>
             <td>No data leaves your computer</td>
+        </tr>
+        <tr>
+            <td>Ollama cloud models (names ending in <code>-cloud</code> or <code>:cloud</code>)</td>
+            <td>Ollama's servers</td>
+            <td>Ollama's terms</td>
         </tr>
         <tr>
             <td>Custom endpoint</td>
@@ -177,28 +239,42 @@
     </tbody>
 </table>
 
+<p>Not every product offers every provider. If you use a machine translation service such as DeepL, Google
+    Translate, Microsoft Translator or MyMemory, or the LanguageTool check in Workbench, the text to be
+    translated or checked goes to that service.</p>
+
 <div class="short">
     <p><strong>For maximum confidentiality:</strong> If you work with sensitive or NDA-protected content and
         want AI features without any data leaving your machine, use
-        <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> as your provider. All
-        processing happens locally on your own hardware.</p>
+        <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> as your provider, with a
+        model you have downloaded. All processing then happens on your own hardware. Ollama's cloud models
+        are the exception: they run on Ollama's servers.</p>
 </div>
 
 <h3>What is NOT sent to AI providers</h3>
 
 <ul>
-    <li>Your full documents &ndash; only the segments relevant to your current request</li>
     <li>Your API keys for other providers</li>
-    <li>Your license key or account information</li>
-    <li>Any data from other projects or files not currently open</li>
+    <li>Your licence key or account information</li>
+    <li>Files from other projects. Translation memories, termbases and memory banks can contain text from
+        your earlier work, and what is relevant in them can be sent if you use them for the current project</li>
 </ul>
 
 <h2>3. API keys</h2>
 
-<p>Your AI provider API keys are stored locally in your settings file
-    (<code>%LocalAppData%\Supervertaler.Trados\settings.json</code>). They are sent only to
-    the respective AI provider when making API calls. Supervertaler never transmits your API keys to
-    any other destination.</p>
+<p>Your AI provider API keys are stored on your computer, in two places:</p>
+
+<ul>
+    <li><code>settings\api-keys.json</code> in your Supervertaler data folder, in plain text, so that all
+        Supervertaler products can read the same keys. If you share or sync that folder, the keys go with
+        it</li>
+    <li>A copy locked to your Windows account:
+        <code>C:\Users\&lt;you&gt;\AppData\Roaming\Supervertaler\api-keys.locked.json</code>. On macOS and
+        Linux, Workbench uses the system's own password store instead, where there is one</li>
+</ul>
+
+<p>They are sent only to the provider they belong to, when a request is made. Supervertaler never sends your
+    API keys anywhere else.</p>
 
 <h2>4. Update checks</h2>
 
@@ -222,29 +298,24 @@
 
 <p>The memoQ plugin's update check is described in <a href="#memoq">section 7</a>.</p>
 
-<h2 id="licence">5. License validation</h2>
+<h2 id="licence">5. Licence validation</h2>
 
 <p>If you have a paid subscription, the plugin checks your licence when it starts, and when you
     activate or deactivate it. The only data sent is:</p>
 
 <ul>
-    <li>Your license key</li>
+    <li>Your licence key and, once it is activated, the ID of that activation</li>
     <li>An anonymous machine identifier (a one-way hash &ndash; it cannot be reversed to identify your
         computer)</li>
 </ul>
 
-<p>No translation content, file names, or personal information is included in license checks.</p>
+<p>No translation content, file names, or personal information is included in licence checks.</p>
 
-<p>Who receives the check depends on the version:</p>
-
-<ul>
-    <li><strong>Current versions</strong> send it to Lemon Squeezy
-        (<code>api.lemonsqueezy.com</code>), the company that takes the subscription payments.</li>
-    <li><strong>The next versions of both plugins</strong> (Trados plugin 17/18/19.20.208, memoQ plugin
-        0.1.31) send it to <code>licence.supervertaler.com</code>, a first-party licence endpoint
-        (a Cloudflare Worker operated by Supervertaler), which passes it on to Lemon Squeezy and
-        returns the answer unchanged.</li>
-</ul>
+<p>The check goes to <code>licence.supervertaler.com</code>, a first-party licence endpoint (a Cloudflare
+    Worker operated by Supervertaler), which passes it on to Lemon Squeezy, the company that takes the
+    subscription payments, and returns the answer unchanged. Older versions (Trados plugin before
+    17/18/19.20.208, memoQ plugin before 0.1.31) ask Lemon Squeezy (<code>api.lemonsqueezy.com</code>)
+    directly.</p>
 
 <h3>What the Supervertaler licence endpoint keeps</h3>
 
@@ -275,7 +346,7 @@
         it cannot be reversed to identify your computer)</li>
     <li>Plugin version, Trados Studio or memoQ version, and system locale</li>
     <li>The trial's locally recorded start date and status</li>
-    <li>Only with the optional usage statistics (section 6) switched on, from Trados plugin 18/19.20.210:
+    <li>Only with the usage statistics (section 6) switched on, from Trados plugin 18/19.20.210:
         how many AI requests this trial has made (a number up to 100) and the day of the first. In that
         case the plugin also checks in once more after the first AI request of a session. No text,
         project, file name or model is sent.</li>
@@ -283,7 +354,7 @@
 
 <p>This gives the trial's start date one reliable, authoritative record, so the trial behaves
     consistently across reinstalls, data-folder moves, and clock changes. It is part of how the
-    trial functions &ndash; not analytics &ndash; so it is separate from the opt-in usage
+    trial functions &ndash; not analytics &ndash; so it is separate from the usage
     statistics described below. The country code is derived from the network connection by
     Cloudflare; no IP addresses are stored. The trial is one per computer, shared by both
     plugins, so the record also notes which of the two plugins that computer has used. Trial
@@ -291,7 +362,7 @@
     licensing and are purged after a period of inactivity. If the endpoint cannot be reached
     (no internet, firewall, air-gapped machine), the trial keeps working normally.</p>
 
-<h2>6. Optional anonymous usage statistics</h2>
+<h2>6. Anonymous usage statistics</h2>
 
 <p><strong>Supervertaler for Trados</strong> sends anonymous usage statistics unless you switch them off.
     On first launch, a dialog explains what is sent and offers <strong>Keep it on</strong> or
@@ -349,6 +420,13 @@
 <p><strong>Supervertaler for memoQ</strong> has usage statistics from version 0.1.1, but asks first:
     nothing is sent unless you agree, and it sends fewer fields. See <a href="#memoq">section 7</a>.</p>
 
+<p><strong>Supervertaler Workbench</strong> also asks first, the first time it starts, and nothing is sent
+    unless you agree. You can change your answer at any time in Settings. If you agree, one small message is
+    sent each time it starts, to the same first-party endpoint. The only data sent is: a random anonymous
+    ID, the product, the app version, the operating system and Python versions, the system locale, the
+    platform and processor type, and the display scaling, text size and interface scale. As above, the
+    country code is derived by Cloudflare and no IP addresses are stored.</p>
+
 <h2 id="memoq">7. Supervertaler for memoQ</h2>
 
 <p>The memoQ plugin follows the same principles: your own API key, your documents never passing
@@ -363,6 +441,9 @@
 
 <ul>
     <li>The segments being translated</li>
+    <li>The text of the document, with Anthropic, OpenAI and Google. It is on by default; see
+        <a href="#document-text">how to switch it off</a>. It is not sent with translation requests to Ollama
+        or an OpenAI-compatible server</li>
     <li>Segments you have already confirmed in the same document, as examples to follow</li>
     <li>The best fuzzy match from your translation memory, if you have set memoQ to forward it to
         Supervertaler</li>
@@ -373,7 +454,13 @@
         project</li>
 </ul>
 
-<p>Two actions in the companion editor send more, and only when you click them:
+<p><strong>Supervertaler Chat</strong> sends your message and what you tick under the conversation: the
+    segment you are on with the rows around it, terms, the memory bank and, only if you tick it, the document
+    text. That goes to whichever provider you chose for the conversation, a local one included.
+    Conversations are saved on your computer, in the <code>memoq\chats</code> folder of your Supervertaler
+    data folder.</p>
+
+<p>Two actions in the companion editor also send more, and only when you click them:
     <strong>AutoPrompt</strong> sends the source text Supervertaler has seen, with your confirmed
     segments and glossary, so the AI can draft a prompt; and <strong>Describe images with
     AI</strong> sends the document's images so the AI can describe them. The settings also ask your
@@ -454,19 +541,23 @@
 <h2>8. What we do NOT do</h2>
 
 <ul>
-    <li>We do <strong>not</strong> collect data without your explicit consent</li>
-    <li>We do <strong>not</strong> track which features you use, what you translate, or what termbases you open</li>
+    <li>We do <strong>not</strong> collect anything beyond what this page lists. The usage statistics of the
+        Trados plugin are on unless you switch them off; the memoQ plugin and Workbench ask first</li>
+    <li>We do <strong>not</strong> track which features you use, what you translate, or what termbases you open. The one exception is the number of AI requests
+        during a trial of the Trados plugin, described in section 5</li>
     <li>We do <strong>not</strong> use cookies. We count page views on this website and on
         docs.supervertaler.com with Cloudflare Web Analytics, which sets no cookies and does not identify or
         follow individual visitors</li>
-    <li>We do <strong>not</strong> sell or share any data with third parties</li>
+    <li>We do <strong>not</strong> sell your data, and share it with no one except the companies named on this
+        page: Cloudflare, which hosts our servers, and Lemon Squeezy, which handles licences and payments</li>
     <li>We do <strong>not</strong> have access to your translations, termbases, or documents</li>
 </ul>
 
-<h2>9. Open source transparency</h2>
+<h2>9. Public source code</h2>
 
-<p>All Supervertaler products have their source code publicly available on GitHub. You can verify every
-    network call the software makes by inspecting the code yourself:</p>
+<p>The source code of these products is publicly available on GitHub, so you can check for yourself what the
+    software sends. Workbench is open source, under the MIT licence. The code of the two plugins may be read
+    and studied, but using the plugins requires a licence:</p>
 
 <ul>
     <li><a href="https://github.com/Supervertaler/Supervertaler-Workbench" target="_blank"
@@ -485,9 +576,9 @@
 
 <ul>
     <li>Review the data handling policy of your chosen AI provider</li>
-    <li>Consider using Ollama for fully offline, local-only AI processing</li>
-    <li>Adjust AI Context settings to limit what data is included in requests (e.g., disable TM matches
-        or restrict the number of context segments)</li>
+    <li>Consider using Ollama with a downloaded model, so that nothing leaves your computer</li>
+    <li>Limit what is included in requests, for example by
+        <a href="#document-text">switching off the document text</a> or TM matches</li>
     <li>Consult with your client if in doubt about whether AI-assisted translation is permitted</li>
 </ul>
 
