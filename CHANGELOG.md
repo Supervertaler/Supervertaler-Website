@@ -8,6 +8,16 @@ This file starts on 2026-09-16 and covers the work from the site's
 reorganisation onwards. Anything earlier is in the git history rather than here,
 because reconstructing it after the fact would be guesswork.
 
+## 2026-12-28
+
+- **Workbench's footer names its own licence.** The Workbench page and its
+  changelog page ended with "Source-available licence", which is the plugins'
+  licence. They now say that Workbench is free and open source under the MIT
+  licence, with a link to it.
+- **Privacy policy corrected.** It now says that document text goes to the AI
+  provider by default and how to switch that off, where chat history and API
+  keys are kept, and what Workbench's opt-in statistics contain.
+
 ## 2026-12-17
 
 ### Changed
